@@ -237,8 +237,8 @@ h1,h2,.huge{letter-spacing:-.03em;line-height:1.05}.work>.wh h1,.cin h1,.cl h2,.
 .cta .cm h2{line-height:.98}.cta .cm p{margin-top:20px;line-height:1.3}
 .cta .cp{position:relative;overflow:hidden}.cta .cp>*{position:relative;z-index:1}
 
-.cta .cm::after{content:"";display:block;width:34px;aspect-ratio:392/348.19;margin:80px 0 0 auto;background:url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzkyIDM0OC4xOSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNMCAzNDguMTlWMTczLjY5QzAgMTczLjY5LTcuNSAxMDIuMyA0Ny45IDUxLjE3QzEwMy43NyAwIDE1OC4wMiAwIDE1OC4wMiAwSDI3My4yNVY4Ny41NEg4Ny42MlYzNDguMTlaIi8+PHBhdGggZD0iTTM5MiAwVjE3NC41QzM5MiAxNzQuNSAzOTkuOSAyNDUuODggMzQ0LjEgMjk3LjAyQzI4OC4yNCAzNDguMTYgMjMzLjk4IDM0OC4xNiAyMzMuOTggMzQ4LjE2TDExOC43NSAzNDguMTlWMjYwLjZIMzA0LjM4VjBaIi8+PC9zdmc+) center/contain no-repeat}
-@media(max-width:760px){.cta .cm::after{margin-top:48px}}
+.cta .clogo{display:block;width:34px;height:auto;margin:80px 0 0 auto}
+@media(max-width:760px){.cta .clogo{margin-top:48px}}
 canvas{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(max-width:760px){
 html{-webkit-text-size-adjust:100%}
@@ -260,6 +260,27 @@ dialog{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}dialog button{
 .pf{background:#fff;color:#888;padding:0 24px 48px}.pf>*{max-width:960px}.pf p{padding:24px 0;font-size:13px}.pf a{color:#0c0c0c}.pf img{margin-bottom:24px;background:#fff}
 @media(max-width:760px){.pf{padding:0 0 32px}.pf p{padding:20px 16px}.pf img{margin-bottom:8px}}
 html:has(body.solo),body.solo{background:#fff}.pf{background:#fff}
+@media(max-width:760px){
+header{display:grid;grid-template-columns:auto 1fr auto;gap:16px;padding:0 16px}header>:nth-child(2){display:block;justify-self:center}header>:nth-child(4){display:none}header nav{gap:16px}
+.hero{height:92vw;max-height:460px;min-height:320px}
+.rjd{display:flex;padding:8px 16px 0;font-size:28px}
+.ab{padding:0 16px 80px}.ah{display:grid;grid-template-columns:1fr 3fr;gap:12px;align-items:start;margin:88px 0 0}.ah p{grid-column:1;margin:4px 0 0;font-size:10px}.ah h2{grid-column:2!important;max-width:none;margin:0;font-size:22px;line-height:1.15;letter-spacing:-.025em}
+.sx{display:block;margin-top:80px}.sx-h{margin-bottom:14px;font-size:11px}.sx ul{display:grid;grid-template-columns:1fr 1fr;gap:24px 8px}.sx img{width:100%;height:auto;aspect-ratio:4/5}.sx h3{font-size:14px;margin-top:8px}.sx p{font-size:11px;line-height:1.4}
+.cta{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;gap:0;height:auto;min-height:0;margin:0;padding:0}
+.cta .ci{display:block;width:100%;height:100%;min-height:250px;aspect-ratio:4/5;margin:0;max-width:none}.cta .ci img{object-fit:cover}
+.cta .cp{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:14px 12px;min-height:0}.cta .cp>p:empty{display:none}
+.cta .ct{display:flex;flex-wrap:wrap;gap:4px;font-size:9px}.cta .cm{text-align:right;padding:0}.cta .cm h2{margin:0;font-size:clamp(19px,5.4vw,34px);line-height:1;letter-spacing:-.04em}.cta .cm p{margin:10px 0 0 auto;font-size:10px;line-height:1.35}.cta .clogo{width:22px;margin:18px 0 0 auto}
+footer{padding:56px 16px 24px}footer div{display:grid;grid-template-columns:1fr 1fr;gap:20px 8px;font-size:11px;margin-bottom:32px}footer .huge{font-size:14vw;white-space:nowrap}
+}
+@media(max-width:760px){
+header{font-size:12px}
+.rjd{padding:40px 24px 0;font-size:24px}
+.ab{padding:0 24px 144px}.ah{display:block;margin-top:128px}.ah p{font-size:10px;margin:0 0 18px}.ah h2{font-size:clamp(22px,6.2vw,30px);line-height:1.18;letter-spacing:-.025em;text-wrap:balance}
+.sx{margin-top:128px}.sx-h{font-size:10px;margin-bottom:24px}.sx ul{gap:48px 16px}.sx h3{font-size:13px;line-height:1.25;margin-top:12px}.sx p{font-size:11px;line-height:1.45;margin-top:4px}
+.cta{display:block}.cta .ci{height:auto;min-height:0}.cta .cp{display:block;padding:40px 24px 72px}
+.cta .ct{justify-content:space-between;font-size:10px}.cta .cm{text-align:left;margin-top:72px}.cta .cm h2{font-size:clamp(26px,7.4vw,36px);line-height:1.08}.cta .cm p{margin:18px 0 0;max-width:24em;font-size:12px;line-height:1.55}.cta .clogo{width:28px;margin:56px 0 0}
+footer{padding:104px 24px 40px}footer div{font-size:11px;line-height:1.55;gap:32px 16px;margin-bottom:64px}footer .huge{font-size:11.5vw}
+}
 </style></head><body>
 <header><a href="#" aria-label="Úvod"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzkyIDM0OC4xOTAwMDI0NDE0MDYyNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3QgeT0iMTYzLjcxOSIgd2lkdGg9Ijg3LjYyMzUiIGhlaWdodD0iMTg0LjQ3MSIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTQ3Ljg5NzggNTEuMTcxOEMxMDMuNzY1IDAuMDI4MDQzMSAxNTguMDIgMC4wMjczNDM4IDE1OC4wMiAwLjAyNzM0MzhMMTU0LjM3NCA4Ny42MzYxSDg3LjYyMzZWMTc0LjA5NkwwLjQ5NDI1NyAxNzMuNjkyQzAuNDk0MjU3IDE3My42OTIgLTcuOTY5MjYgMTAyLjMxNSA0Ny44OTc4IDUxLjE3MThaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMjczLjI0NyAwLjAyNzAyMjFWODcuNTQxM0wxNTMuNjQ0IDg3LjU0MTNMMTU3Ljk1MyAwTDI3My4yNDcgMC4wMjcwMjIxWiIgZmlsbD0iYmxhY2siLz4KPHJlY3QgeD0iMzkyIiB5PSIxODQuNDczIiB3aWR0aD0iODcuNjIzNSIgaGVpZ2h0PSIxODQuNDcxIiB0cmFuc2Zvcm09InJvdGF0ZSgxODAgMzkyIDE4NC40NzMpIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMzQ0LjEwMiAyOTcuMDJDMjg4LjIzNSAzNDguMTYzIDIzMy45OCAzNDguMTY0IDIzMy45OCAzNDguMTY0TDIzNy42MjYgMjYwLjU1NUgzMDQuMzc2VjE3NC4wOTVMMzkxLjUwNiAxNzQuNUMzOTEuNTA2IDE3NC41IDM5OS45NjkgMjQ1Ljg3NiAzNDQuMTAyIDI5Ny4wMloiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0xMTguNzUzIDM0OC4xNjJMMTE4Ljc1MyAyNjAuNjQ4SDIzOC4zNTZMMjM0LjA0NyAzNDguMTg5TDExOC43NTMgMzQ4LjE2MloiIGZpbGw9ImJsYWNrIi8+Cjwvc3ZnPgo=" alt="Radek Jerman"></a><span data-i="role"></span><nav><a href="#" data-i="nav0"></a> &nbsp; <a href="#contact" data-i="nav2"></a></nav><a href="mailto:hello@radekjerman.cz">hello@radekjerman.cz</a></header>
 <main id="m"></main><footer><div><p data-i="ico"></p><p data-i="ft"></p><p><a href="#contact" data-i="nav2"></a></p><p>© 2026</p></div><p class="huge">Radek Jerman</p></footer>
@@ -285,7 +306,7 @@ function glGeo(w,h){const v=[];for(let x=0;x<=w;x+=2){const i=Math.min(x,w-1),q=
 function glTex(i){if(G.tex[i])return G.tex[i];const im=imgs[i],g=G.g;if(!im.complete||!im.naturalWidth)return;const x=g.createTexture();g.bindTexture(g.TEXTURE_2D,x);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);for(const[k,val]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,val);return G.tex[i]=x}
 function glDraw(){const g=G.g,w=tab.length;g.clearColor(1,1,1,1);g.clear(g.COLOR_BUFFER_BIT);g.uniform1f(G.off,off);for(let n=Math.floor((tab[0][0]+off)/S),e=Math.floor((tab[w-1][0]+off+.01)/S);n<=e;n++){const x=glTex(L[(n%L.length+L.length)%L.length][0]);if(!x)continue;g.bindTexture(g.TEXTURE_2D,x);g.uniform1f(G.n,n);g.drawArrays(g.TRIANGLE_STRIP,0,G.count)}const nx=Math.floor((tab[w-1][0]+off)/S);for(let j=1;j<4;j++){const i=L[((nx+j)%L.length+L.length)%L.length][0];if(!G.tex[i]){glTex(i);break}}}
 function size(){const r=R=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(w<3||!h){tab=[];return}if(w==cw&&h==ch&&tab.length)return;cw=w;ch=h;cv.width=w*r;cv.height=h*r;if(!G)cv.getContext("2d").scale(r,r);
-const base=MOB.matches?Math.min(h*.62,w*.7):Math.min(h*.5,w*.46),top=MOB.matches?Math.min(h*.94,w*1.1):Math.min(h*.86,w*.9);tab=[];let q=0;for(let x=0;x<w;x++){const t=(x-w/2)/(w*.44),b=Math.abs(t)<1?(1+Math.cos(Math.PI*t))/2:0,H=base+(top-base)*b;tab.push([q,H]);q+=1/H}
+const base=MOB.matches?Math.min(h*.6,w*.42):Math.min(h*.5,w*.46),top=MOB.matches?Math.min(h*.82,w*.66):Math.min(h*.86,w*.9);tab=[];let q=0;for(let x=0;x<w;x++){const t=(x-w/2)/(w*.44),b=Math.abs(t)<1?(1+Math.cos(Math.PI*t))/2:0,H=base+(top-base)*b;tab.push([q,H]);q+=1/H}
 const mid=tab[w>>1][0];tab.forEach(a=>a[0]-=mid);
 path=new Path2D;path.rect(0,0,w,h);path.moveTo(0,(h-tab[0][1])/2);for(let x=0;x<w;x++)path.lineTo(x,(h-tab[x][1])/2);path.lineTo(w,(h-tab[w-1][1])/2);path.lineTo(w,(h+tab[w-1][1])/2);for(let x=w-1;x>=0;x--)path.lineTo(x,(h+tab[x][1])/2);path.closePath();if(G)glGeo(w,h);act=-1}
 function draw(now){const k=last&&now?Math.min(3,(now-last)/16.667):1;if(now)last=now;if(!cv.isConnected)return;if(!tab.length||tab.length!=cv.clientWidth){size();if(!tab.length){raf=requestAnimationFrame(draw);return}}if(!still&&!drag&&!d.open){goal+=((MOB.matches?.0022:.0012)+vel)*k;vel*=Math.pow(.93,k);if(Math.abs(vel)<1e-4)vel=0}off+=(goal-off)*(1-Math.pow(drag?.55:.92,k));
@@ -295,7 +316,7 @@ raf=requestAnimationFrame(draw)}
 const SV=[[16,9],[17,4,2],[14,15,5],[7,11,6]],SVF=["Identita","Obaly","Digitální design","Kampaně"];let PF=null;
 const home=()=>{m.innerHTML=`<section class="hero"><canvas tabindex="0" aria-label="${t("cvl")}"></canvas></section>
 <section class="rjd" aria-label="RJD"><span>R</span><span>J</span><span>D</span></section>
-<section class="ab"><div class="ah"><p>Radek Jerman</p><h2>${t("ab2")}</h2></div><div class="sx"><p class="sx-h">${t("svh")}</p><ul>${[9,4,5,11].map((x,i)=>`<li><img src="${I[x]}" alt="${t("s"+(i+1))}" loading="lazy" decoding="async"><h3>${t("s"+(i+1))}</h3><p>${t("d"+(i+1))}</p></li>`).join("")}</ul></div></div></section><section class="cta"><div class="ci"><img src="fa3955c5e6.jpg" alt="${t("evalt")}" loading="lazy" decoding="async"></div><div class="cp"><div class="ct"><p>Radek Jerman</p><p>${t("role")}</p></div><div class="cm"><h2>${t("cta")}</h2><p>${t("ctp")}</p></div><p></p></div></section>`;
+<section class="ab"><div class="ah"><p>Radek Jerman</p><h2>${t("ab2")}</h2></div><div class="sx"><p class="sx-h">${t("svh")}</p><ul>${[9,4,5,11].map((x,i)=>`<li><img src="${I[x]}" alt="${t("s"+(i+1))}" loading="lazy" decoding="async"><h3>${t("s"+(i+1))}</h3><p>${t("d"+(i+1))}</p></li>`).join("")}</ul></div></div></section><section class="cta"><div class="ci"><img src="fa3955c5e6.jpg" alt="${t("evalt")}" loading="lazy" decoding="async"></div><div class="cp"><div class="ct"><p>Radek Jerman</p><p>${t("role")}</p></div><div class="cm"><h2>${t("cta")}</h2><p>${t("ctp")}</p><svg class="clogo" aria-hidden="true" viewBox="0 0 392 348.19" xmlns="http://www.w3.org/2000/svg" fill="#fff"><path d="M0 348.19V173.69C0 173.69-7.5 102.3 47.9 51.17C103.77 0 158.02 0 158.02 0H273.25V87.54H87.62V348.19Z"/><path d="M392 0V174.5C392 174.5 399.9 245.88 344.1 297.02C288.24 348.16 233.98 348.16 233.98 348.16L118.75 348.19V260.6H304.38V0Z"/></svg></div><p></p></div></section>`;
 {const sv=m.querySelector(".sv2-l"),pv=m.querySelector(".sv2-p");
 if(sv&&matchMedia("(hover:hover)").matches){let tx=0,ty=0,cx=0,cy=0,on=0,first=1,tm=0,cur=-1,k=0;const ims=[...pv.children],pw=()=>pv.offsetWidth,ph=()=>pv.offsetHeight;
 const loop=()=>{if(!pv.isConnected)return;cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;pv.style.transform=`translate3d(${cx}px,${cy}px,0)`;if(on||Math.abs(tx-cx)+Math.abs(ty-cy)>.5)requestAnimationFrame(loop)};
