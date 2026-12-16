@@ -25,9 +25,21 @@ html[data-theme=dark] .sw i{transform:translateX(14px)}
 html.in-wait .mh>*{opacity:0;transform:translateY(-6px);transition:none}
 /* deck: a page rests under the bar while the next one glides over it */
 html.deck main>img{position:sticky;top:56px;transform-origin:50% 0}
-.mf{position:relative;background:var(--bg);padding:72px var(--x) 40px}
-.mf .me{display:block;font-size:24px;letter-spacing:-.02em;padding-bottom:28px;border-bottom:1px solid var(--line)}
-.mf div{display:flex;justify-content:space-between;padding:8px 0 56px}.mf div a{padding:14px 0}
+.mf{position:relative;background:var(--bg);padding:64px var(--x) calc(48px + env(safe-area-inset-bottom,0px))}
+.mf .me{display:block;font-size:24px;letter-spacing:-.02em;padding-bottom:40px}
+.mr{all:unset;cursor:pointer;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;align-items:center;height:64px;border-top:1px solid var(--line);color:var(--fg);font-size:13px}
+.mr:last-child{border-bottom:1px solid var(--line)}.mr:active{opacity:.5}.mr:focus-visible{outline:1px solid var(--fg)}
+html.deck main>img:last-of-type{position:relative;top:0}
+/* overview sheet */
+.mo{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto;overscroll-behavior:contain;clip-path:inset(100% 0 0 0);visibility:hidden;transition:clip-path .8s cubic-bezier(.76,0,.18,1),visibility 0s .8s}
+.mo.on{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .8s cubic-bezier(.76,0,.18,1)}
+.mo header{position:sticky;top:0;z-index:1;height:56px;padding:0 var(--x);display:flex;justify-content:space-between;align-items:center;background:var(--bg);color:var(--fg)}
+.mo header button{all:unset;cursor:pointer;color:var(--mut);height:44px;display:flex;align-items:center}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px var(--x) 48px;max-width:760px;margin:0 auto}
+.mg button{all:unset;cursor:pointer;display:block;aspect-ratio:4/5;opacity:0;transform:translateY(16px);transition:opacity .5s var(--e),transform .8s var(--e)}
+.mg img{display:block;width:100%;height:100%;object-fit:cover;margin:0}
+.mo.on .mg button{opacity:1;transform:none;transition-delay:calc(.25s + var(--d)*35ms)}
+.mfl{position:fixed;z-index:11;margin:0;max-width:none;pointer-events:none;transform-origin:0 0}
 html:not(.desk) .zoom{background:var(--bg);color:var(--fg);border-color:var(--line)}html:not(.desk) .zoom input{accent-color:var(--fg)}
 </style>
 <script>if(!document.documentElement.classList.contains("desk")){let t="dark";try{t=localStorage.getItem("pf-th")||"dark"}catch(e){}document.documentElement.dataset.theme=t}</script>
@@ -90,7 +102,7 @@ addEventListener("pageshow",e=>{if(e.persisted){R.classList.remove("in-wait");el
 <img src="/p31.webp" alt="Portfolio, page 31" width="1620" height="2025" loading="lazy" decoding="async">
 <img src="/p32.webp" alt="Portfolio, page 32" width="1620" height="2025" loading="lazy" decoding="async">
 <img src="/p33.webp" alt="Portfolio, page 33" width="1620" height="2025" loading="lazy" decoding="async">
-<footer class="mf"><a class="me" href="mailto:hello@radekjerman.cz">hello@radekjerman.cz</a><div><a href="https://radekjerman.cz" target="_blank" rel="noopener">Website</a><a class="mu" href="#">Back to top</a></div><small>Radek Jerman</small></footer></main>
+<footer class="mf"><a class="me" href="mailto:hello@radekjerman.cz">hello@radekjerman.cz</a><button type="button" class="mr" id="mov" aria-haspopup="dialog">Overview<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M0 0h5v5H0zM7 0h5v5H7zM0 7h5v5H0zM7 7h5v5H7z"/></svg></button><button type="button" class="mr mu">Back to top<span aria-hidden="true">↑</span></button></footer></main>
 <template id="desk"><div class="amb" aria-hidden="true"><img alt=""><img alt=""></div>
 <header class="top"><a class="logo" href="#1" id="home" aria-label="First page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 348.19" fill="currentColor" aria-hidden="true"><path d="M0 348.19V174C0 120 14 82 47.9 51.17C103.77 .03 158 0 158 0H273.25V87.54H87.62V348.19Z"/><path d="M0 348.19V174C0 120 14 82 47.9 51.17C103.77 .03 158 0 158 0H273.25V87.54H87.62V348.19Z" transform="rotate(180 196 174.095)"/></svg></a><div class="act"><a href="https://radekjerman.cz" target="_blank" rel="noopener noreferrer">Website</a><button id="th" aria-label="Switch light or dark mode"><span class="sw"><i></i></span></button></div></header><nav class="seg" aria-label="View"><button id="sv" aria-pressed="true">Scroll</button><button id="vw" aria-pressed="false">Overview</button></nav><output id="ct"></output>
 <main class="stage" tabindex="0" aria-label="Portfolio"><div class="track"></div></main>
@@ -106,11 +118,36 @@ let v=100;try{v=+localStorage.getItem("zoom")||100}catch(e){}set(v)})()</script>
 const q=s=>document.querySelector(s),pg=[...document.querySelectorAll("main>img")];
 q("#mth").onclick=()=>{const t=R.dataset.theme=="light"?"dark":"light";R.dataset.theme=t;try{localStorage.setItem("pf-th",t)}catch(e){}};
 const home=e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"})};q(".mu").onclick=home;
-if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+/* overview of all pages; the chosen one grows into its place */
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,Z=n=>String(n+1).padStart(2,"0");let sheet=null,busy=false;
+try{history.scrollRestoration="manual"}catch(e){}
+const shut=()=>{if(!sheet)return;sheet.classList.remove("on");R.style.overflow="";q("#mov").focus({preventScroll:true})};
+const close=()=>{if(history.state&&history.state.ov)history.back();else shut()};
+addEventListener("popstate",()=>{if(!busy)shut()});
+const jump=k=>{const deck=R.classList.contains("deck");R.classList.remove("deck");pg.forEach(p=>p.style.transform=p.style.filter=p.style.visibility="");
+scrollTo(0,pg[k].getBoundingClientRect().top+scrollY-56);R.classList.toggle("deck",deck)};
+const pick=(k,b)=>{if(busy)return;busy=true;const from=b.getBoundingClientRect(),full=new Image();full.src=pg[k].getAttribute("src");pg[k].loading="eager";
+const ready=full.decode?full.decode().then(()=>true,()=>false):Promise.resolve(false);
+Promise.race([ready,new Promise(r=>setTimeout(()=>r(false),600))]).then(ok=>{
+R.style.overflow="";jump(k);const to=pg[k].getBoundingClientRect();
+const done=()=>{busy=false;if(history.state&&history.state.ov)history.back();q(".mo").classList.remove("on")};
+if(calm)return done();
+const f=ok?full:b.firstChild.cloneNode();f.className="mfl";f.alt="";
+Object.assign(f.style,{left:to.left+"px",top:to.top+"px",width:to.width+"px",height:to.height+"px"});document.body.appendChild(f);
+sheet.style.transition="opacity .6s ease";sheet.style.opacity=0;
+const a=f.animate([{transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width})`},{transform:"none"}],{duration:850,easing:"cubic-bezier(.76,0,.18,1)",fill:"both"});
+a.onfinish=()=>{sheet.style.transition="none";sheet.classList.remove("on");sheet.getBoundingClientRect();sheet.style.transition=sheet.style.opacity="";f.remove();done()}})};
+const build=()=>{sheet=document.createElement("div");sheet.className="mo";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-label","Overview");
+sheet.innerHTML='<header><span>Overview</span><button type="button">Close</button></header><div class="mg">'+pg.map((p,n)=>`<button type="button" style="--d:${Math.min(n,14)}" aria-label="Page ${n+1}"><img src="/d-t${Z(n)}.webp" alt="" loading="lazy"></button>`).join("")+'</div>';
+document.body.appendChild(sheet);sheet.querySelector("header button").onclick=close;
+[...sheet.querySelectorAll(".mg button")].forEach((b,n)=>b.onclick=()=>pick(n,b));sheet.getBoundingClientRect()};
+q("#mov").onclick=()=>{if(!sheet)build();sheet.scrollTop=0;sheet.classList.add("on");R.style.overflow="hidden";history.pushState({ov:1},"")};
+addEventListener("keydown",e=>{if(e.key=="Escape"&&sheet&&sheet.classList.contains("on"))close()});
+if(calm)return;
 /* scroll-linked depth: the covered page recedes, fully reversible */
 let tick=0;const up=()=>{tick=0;if(!R.classList.contains("deck"))return;
 const r=pg.map(p=>p.nextElementSibling.getBoundingClientRect().top);
-pg.forEach((p,n)=>{const h=p.offsetHeight,k=Math.max(0,Math.min(1,(56+h-r[n])/h));
+pg.slice(0,-1).forEach((p,n)=>{const h=p.offsetHeight,k=Math.max(0,Math.min(1,(56+h-r[n])/h));
 p.style.transform=k?"scale("+(1-.07*k).toFixed(4)+")":"";p.style.filter=k?"brightness("+(1-.6*k).toFixed(3)+")":"";
 p.style.visibility=k>=1?"hidden":""})};
 const fit=()=>{const on=pg[0].offsetHeight<=innerHeight-56;R.classList.toggle("deck",on);if(!on)pg.forEach(p=>p.style.transform=p.style.filter=p.style.visibility="");up()};
