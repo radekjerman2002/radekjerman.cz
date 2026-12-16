@@ -10,27 +10,26 @@ main{max-width:var(--w,960px);margin:0 auto}p{display:flex;justify-content:space
 @media(min-width:761px){.zoom{display:flex;align-items:center;gap:12px;position:fixed;right:20px;bottom:20px;padding:8px 14px;background:#fff;border:1px solid #ddd;color:#0c0c0c;font-size:12px}
 .zoom button{all:unset;cursor:pointer;width:24px;height:24px;text-align:center;font-size:18px;line-height:24px}.zoom button:focus-visible{outline:2px solid #0c0c0c}.zoom input{width:140px;accent-color:#0c0c0c}.zoom output{min-width:4ch;text-align:right}}
 </style><script>if(matchMedia("(min-width:761px) and (min-height:501px)").matches){var R=document.documentElement;R.classList.add("desk");var th="dark";try{th=localStorage.getItem("pf-th")||"dark"}catch(e){}R.dataset.theme=th;document.write('<style id="boot">body{visibility:hidden}html{background:'+(th=="light"?"#fff":"#0b0b0c")+'}</style>')}</script>
-</head><body><script>/* mobile opening: same logo draw as desktop, lands on the logo of page 1 */
+</head><body><script>/* mobile: page 1 as a full-screen cover, its logo on the exact centre of the screen */
+addEventListener("DOMContentLoaded",()=>{if(document.documentElement.classList.contains("desk"))return;
+let W=0;const fit=()=>{if(innerWidth===W)return;W=innerWidth;const i=document.querySelector("main img");i.style.marginTop=i.style.marginBottom="";
+const r=i.getBoundingClientRect(),top=r.top+scrollY,H=document.documentElement.clientHeight,d=Math.round((H/2-top-r.height*.4995)*100)/100;
+if(d<=0)return;i.style.marginTop=d+"px";i.style.marginBottom=Math.max(8,H-top-d-r.height)+"px"};
+fit();addEventListener("resize",fit)});</script><script>/* mobile opening: same logo draw as desktop, lands on the logo of page 1 */
 (()=>{const R=document.documentElement;if(R.classList.contains("desk")||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 let th="dark";try{th=localStorage.getItem("pf-th")||"dark"}catch(e){}
 const P="M0 348.19V174C0 120 14 82 47.9 51.17C103.77 .03 158 0 158 0H273.25V87.54H87.62V348.19Z",E="cubic-bezier(.22,.7,.2,1)";
 const css=document.createElement("style");
-css.textContent=".mi{position:fixed;inset:0;z-index:20;touch-action:none;background:"+(th=="light"?"#fff":"#0b0b0c")+";transition:opacity 1.2s "+E+"}.mi svg{position:absolute;display:block;overflow:visible;color:"+(th=="light"?"#0d0d0d":"#f2f2f0")+";transition:color .9s "+E+",left .9s "+E+",top .9s "+E+",width .9s "+E+",height .9s "+E+"}.mi .mk{animation:mk 1.6s cubic-bezier(.5,0,.2,1) both}.mi.now .mk{animation:none;stroke-dashoffset:0}@keyframes mk{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}";
+css.textContent=".mi{position:fixed;inset:0;z-index:20;touch-action:none;background:"+(th=="light"?"#fff":"#0b0b0c")+";transition:opacity 1.2s "+E+"}.mi svg{position:absolute;display:block;overflow:visible;color:"+(th=="light"?"#0d0d0d":"#f2f2f0")+";transition:color .9s "+E+"}.mi .mk{animation:mk 1.6s cubic-bezier(.5,0,.2,1) both}.mi.now .mk{animation:none;stroke-dashoffset:0}@keyframes mk{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}";
 document.head.appendChild(css);
 const el=document.createElement("div");el.className="mi";el.setAttribute("aria-hidden","true");
 el.innerHTML='<svg viewBox="0 0 392 348.19" fill="currentColor"><defs><mask id="lgm" maskUnits="userSpaceOnUse" x="-80" y="-80" width="560" height="510"><path class="mk" d="M43.8 348.19V174C43.8 110 75 43.8 158 43.8H300" fill="none" stroke="#fff" stroke-width="130" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></mask></defs><path mask="url(#lgm)" d="'+P+'"/><path mask="url(#lgm)" d="'+P+'" transform="rotate(180 196 174.095)"/></svg>';
 document.body.appendChild(el);
 const lg=el.firstChild,put=(cx,cy,w)=>{const h=w*348.19/392;Object.assign(lg.style,{left:cx-w/2+"px",top:cy-h/2+"px",width:w+"px",height:h+"px"})};
-const mid=()=>put(el.clientWidth/2,el.clientHeight/2,el.clientWidth*392/1620);
-lg.style.transition="none";mid();lg.getBoundingClientRect();lg.style.transition="";
+const w=el.clientWidth*392/1620,h=w*348.19/392;Object.assign(lg.style,{width:w+"px",height:h+"px",left:(el.clientWidth-w)/2+"px",top:(el.clientHeight-h)/2+"px"});
 try{history.scrollRestoration="manual"}catch(e){}scrollTo(0,0);
 const stop=e=>e.preventDefault();el.addEventListener("touchmove",stop,{passive:false});el.addEventListener("wheel",stop,{passive:false});
-let done=0;const fade=()=>{el.style.opacity=0;el.style.pointerEvents="none";setTimeout(()=>{el.remove();css.remove()},1250)};
-const land=()=>{if(done)return;done=1;el.classList.add("now");const p=document.querySelector("main img"),r=p&&p.getBoundingClientRect();
-if(!r||!r.width)return fade();
-const o=el.getBoundingClientRect(),cx=r.left-o.left+r.width/2,cy=r.top-o.top+r.height*.4995;
-if(cy>o.height)return fade();
-put(cx,cy,r.width*392/1620);lg.style.color="#1c1c1c";setTimeout(fade,900)};
+let done=0;const land=()=>{if(done)return;done=1;el.classList.add("now");lg.style.color="#1c1c1c";el.style.opacity=0;el.style.pointerEvents="none";setTimeout(()=>{el.remove();css.remove()},1250)};
 const wait=ms=>new Promise(k=>setTimeout(k,ms));
 addEventListener("DOMContentLoaded",()=>{const p=document.querySelector("main img");
 const ready=p&&p.decode?p.decode().catch(()=>{}):Promise.resolve();
