@@ -9,7 +9,7 @@ main{max-width:var(--w,960px);margin:0 auto}p{display:flex;justify-content:space
 @media(max-width:760px){body{padding:0 0 32px}p{padding:20px 16px}img{margin-bottom:8px}}.zoom{display:none}
 @media(min-width:761px){.zoom{display:flex;align-items:center;gap:12px;position:fixed;right:20px;bottom:20px;padding:8px 14px;background:#fff;border:1px solid #ddd;color:#0c0c0c;font-size:12px}
 .zoom button{all:unset;cursor:pointer;width:24px;height:24px;text-align:center;font-size:18px;line-height:24px}.zoom button:focus-visible{outline:2px solid #0c0c0c}.zoom input{width:140px;accent-color:#0c0c0c}.zoom output{min-width:4ch;text-align:right}}
-</style><script>if(matchMedia("(min-width:761px) and (min-height:501px)").matches)location.replace("/desktop.html"+location.hash)</script>
+</style><script>{const M=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)||matchMedia("(hover:none) and (pointer:coarse)").matches;if(!M)location.replace("/desktop.html"+location.hash)}</script>
 <style>
 html:not(.desk){--bg:#0b0b0c;--fg:#f2f2f0;--mut:#76767b;--line:#ffffff1c;--e:cubic-bezier(.22,.7,.2,1);--x:9.63%;background:var(--bg);color-scheme:dark}
 html:not(.desk)[data-theme=light]{--bg:#fff;--fg:#0d0d0d;--mut:#8e8d88;--line:#0000001a;color-scheme:light}
@@ -43,7 +43,7 @@ html.deck main>img:last-of-type{position:relative;top:0}
 html:not(.desk) .zoom{background:var(--bg);color:var(--fg);border-color:var(--line)}html:not(.desk) .zoom input{accent-color:var(--fg)}
 </style>
 <script>if(!document.documentElement.classList.contains("desk")){let t="dark";try{t=localStorage.getItem("pf-th")||"dark"}catch(e){}document.documentElement.dataset.theme=t}</script>
-<style>img,canvas,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}</style><script>["contextmenu","dragstart"].forEach(function(n){document.addEventListener(n,function(e){if(e.target.closest("img,canvas,video,dialog"))e.preventDefault()},true)})</script></head><body><script>/* mobile opening: the logo is drawn in place, then page 1 opens out of it */
+<style>img,canvas,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}</style><script>["contextmenu","dragstart"].forEach(function(n){document.addEventListener(n,function(e){if(e.target.closest("img,canvas,video,dialog"))e.preventDefault()},true)})</script><style>img,svg,canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}</style><script>["contextmenu","dragstart"].forEach(e=>addEventListener(e,v=>{if(!v.target.closest?.("input,textarea"))v.preventDefault()},true));addEventListener("keydown",v=>{if((v.ctrlKey||v.metaKey)&&v.key.toLowerCase()==="s")v.preventDefault()},true)</script></head><body><script>/* mobile opening: the logo is drawn in place, then page 1 opens out of it */
 (()=>{const R=document.documentElement;if(R.classList.contains("desk")||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 const light=R.dataset.theme=="light",P="M0 348.19V174C0 120 14 82 47.9 51.17C103.77 .03 158 0 158 0H273.25V87.54H87.62V348.19Z";
 const css=document.createElement("style");
@@ -86,7 +86,7 @@ addEventListener("pageshow",e=>{if(e.persisted){R.classList.remove("in-wait");el
 <img src="/p15.webp" alt="Portfolio, page 15" width="1620" height="2025" loading="lazy" decoding="async">
 <img src="/p16.webp" alt="Portfolio, page 16" width="1620" height="2025" loading="lazy" decoding="async">
 <img src="/p17.webp" alt="Portfolio, page 17" width="1620" height="2025" loading="lazy" decoding="async">
-<img src="/p18.webp" alt="Portfolio, page 18" width="1620" height="2025" loading="lazy" decoding="async">
+<img src="/p18.webp" alt="Portfolio, page 18" width="2160" height="2700" loading="lazy" decoding="async">
 <img src="/p19.webp" alt="Portfolio, page 19" width="1620" height="2025" loading="lazy" decoding="async">
 <img src="/p20.webp" alt="Portfolio, page 20" width="1620" height="2025" loading="lazy" decoding="async">
 <img src="/p21.webp" alt="Portfolio, page 21" width="1620" height="2025" loading="lazy" decoding="async">
@@ -96,12 +96,12 @@ addEventListener("pageshow",e=>{if(e.persisted){R.classList.remove("in-wait");el
 <img src="/p25.webp" alt="Portfolio, page 25" width="1620" height="2025" loading="lazy" decoding="async">
 <img src="/p26.webp" alt="Portfolio, page 26" width="1620" height="2025" loading="lazy" decoding="async">
 <img src="/p27.webp" alt="Portfolio, page 27" width="1620" height="2025" loading="lazy" decoding="async">
-<img src="/p28.webp" alt="Portfolio, page 28" width="1620" height="2025" loading="lazy" decoding="async">
-<img src="/p29.webp" alt="Portfolio, page 29" width="1620" height="2025" loading="lazy" decoding="async">
-<img src="/p30.webp" alt="Portfolio, page 30" width="1620" height="2025" loading="lazy" decoding="async">
-<img src="/p31.webp" alt="Portfolio, page 31" width="1620" height="2025" loading="lazy" decoding="async">
-<img src="/p32.webp" alt="Portfolio, page 32" width="1620" height="2025" loading="lazy" decoding="async">
-<img src="/p33.webp" alt="Portfolio, page 33" width="1620" height="2025" loading="lazy" decoding="async">
+
+
+
+
+
+
 <footer class="mf"><a class="me" href="mailto:hello@radekjerman.cz">hello@radekjerman.cz</a><button type="button" class="mr" id="mov" aria-haspopup="dialog">Overview<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M0 0h5v5H0zM7 0h5v5H7zM0 7h5v5H0zM7 7h5v5H7z"/></svg></button><button type="button" class="mr mu">Back to top<span aria-hidden="true">↑</span></button></footer></main>
 <template id="desk"><div class="amb" aria-hidden="true"><img alt=""><img alt=""></div>
 <header class="top"><a class="logo" href="#1" id="home" aria-label="First page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 348.19" fill="currentColor" aria-hidden="true"><path d="M0 348.19V174C0 120 14 82 47.9 51.17C103.77 .03 158 0 158 0H273.25V87.54H87.62V348.19Z"/><path d="M0 348.19V174C0 120 14 82 47.9 51.17C103.77 .03 158 0 158 0H273.25V87.54H87.62V348.19Z" transform="rotate(180 196 174.095)"/></svg></a><div class="act"><a href="https://radekjerman.cz" target="_blank" rel="noopener noreferrer">Website</a><button id="th" aria-label="Switch light or dark mode"><span class="sw"><i></i></span></button></div></header><nav class="seg" aria-label="View"><button id="sv" aria-pressed="true">Scroll</button><button id="vw" aria-pressed="false">Overview</button></nav><output id="ct"></output>
